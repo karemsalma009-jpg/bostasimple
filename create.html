@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Shipment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="nav">
+    <h2 class="logo">Simple Bosta</h2>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="create.html">إنشاء شحنة</a>
+      <a href="track.html">تتبع شحنة</a>
+    </nav>
+  </header>
+
+  <section class="container">
+    <h2>إنشاء شحنة جديدة</h2>
+
+    <form id="shipmentForm">
+      <label>اسم العميل:</label>
+      <input type="text" required>
+
+      <label>رقم الهاتف:</label>
+      <input type="text" required>
+
+      <label>العنوان:</label>
+      <input type="text" required>
+
+      <button type="submit" class="btn">إنشاء</button>
+    </form>
+
+    <p id="result"></p>
+  </section>
+
+  <script>
+    document.getElementById("shipmentForm").onsubmit = function(e){
+      e.preventDefault();
+      const tracking = Math.floor(Math.random()*900000)+100000;
+      document.getElementById("result").innerHTML =
+        "تم إنشاء الشحنة! رقم التتبع هو: " + tracking;
+    }
+  </script>
+
+</body>
+</html>

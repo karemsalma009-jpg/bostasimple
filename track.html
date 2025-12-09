@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Shipment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="nav">
+    <h2 class="logo">Simple Bosta</h2>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="create.html">إنشاء شحنة</a>
+      <a href="track.html">تتبع شحنة</a>
+    </nav>
+  </header>
+
+  <section class="container">
+    <h2>تتبع شحنة</h2>
+
+    <input type="text" id="trackInput" placeholder="ادخل رقم التتبع">
+    <button class="btn" onclick="track()">تتبع</button>
+
+    <p id="trackResult"></p>
+  </section>
+
+  <script>
+    function track(){
+      const id = document.getElementById("trackInput").value;
+      if(id.trim() === ""){
+        document.getElementById("trackResult").innerHTML =
+         "من فضلك ادخل رقم تتبع صحيح";
+      } else {
+        document.getElementById("trackResult").innerHTML =
+         "الشحنة رقم " + id + " في الطريق 🚚💨";
+      }
+    }
+  </script>
+
+</body>
+</html>
